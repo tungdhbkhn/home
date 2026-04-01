@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cài đặt hệ thống</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:800px;
+    margin:auto;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:8px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+h2{
+    margin-top:0;
+}
+
+input[type=text],
+input[type=password]{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    background:#007bff;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+.row{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.remote-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:8px;
+    border-bottom:1px solid #ddd;
+}
+
+.delete{
+    background:#dc3545;
+}
+
+.delete:hover{
+    background:#a71d2a;
+}
+
+@media(max-width:600px){
+    .row{
+        flex-direction:column;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- WIFI -->
+<div class="card">
+<h2>Cài đặt Wifi</h2>
+
+<form>
+
+<label>Tên Wifi</label>
+<input type="text" name="ssid">
+
+<label>Mật khẩu</label>
+<input type="password" id="wifiPass">
+
+<label>
+<input type="checkbox" onclick="togglePassword()"> Hiển thị mật khẩu
+</label>
+
+<br><br>
+<button type="submit">Lưu Wifi</button>
+
+</form>
+</div>
+
+
+<!-- TELEGRAM -->
+<div class="card">
+<h2>Cài đặt Telegram</h2>
+
+<form>
+
+<label>Token Bot Telegram</label>
+<input type="text" name="token">
+
+<label>ID Group</label>
+<input type="text" name="groupid">
+
+<button type="submit">Lưu Telegram</button>
+
+</form>
+</div>
+
+
+<!-- GHI REMOTE -->
+<div class="card">
+<h2>Ghi Remote Hồng Ngoại</h2>
+
+<form>
+
+<label>
+<input type="checkbox"> Có nút remote gửi tín hiệu
+</label>
+
+<br><br>
+
+<label>Tên mã remote</label>
+<input type="text" name="remotename">
+
+<button type="submit">Thêm</button>
+
+</form>
+</div>
+
+
+<!-- DANH SÁCH REMOTE -->
+<div class="card">
+<h2>Danh sách hồng ngoại</h2>
+
+<div class="remote-item">
+<span>TV Power</span>
+<button class="delete">Xóa</button>
+</div>
+
+<div class="remote-item">
+<span>Điều hòa 25°C</span>
+<button class="delete">Xóa</button>
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+function togglePassword(){
+    const pass = document.getElementById("wifiPass");
+    pass.type = pass.type === "password" ? "text" : "password";
+}
+
+</script>
+
+</body>
+</html>
